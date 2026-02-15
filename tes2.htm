@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indo Global Cultural Forum</title>
+
+<!-- Icons & Fonts -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Preload heavy backgrounds -->
+<link rel="preload" as="image" href="index_files/croud.png">
+<link rel="preload" as="image" href="index_files/painter.png">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#1a1a1a;
+    color:#333;
+    will-change:background-image;
+    transform:translateZ(0);
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(to right,#00264d,#004080);
+    color:#fff;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+.logo{display:flex;align-items:center}
+.logo img{height:50px;margin-right:10px}
+.logo-text h1{font-family:'Playfair Display',serif;font-size:1.8rem}
+.logo-text span{color:#FFC107}
+
+nav ul{display:flex;list-style:none}
+nav ul li{margin-left:25px}
+nav ul li a{color:#fff;text-decoration:none}
+
+/* SLIDER */
+.slider-container{
+    height:100vh;
+    margin-top:80px;
+    position:relative;
+    overflow:hidden;
+    background:#000;
+    will-change:background-image;
+    transform:translateZ(0);
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:opacity 1s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.slide.active{opacity:1}
+
+.slide img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    border-radius:6px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+/* CONTROLS */
+.slider-controls{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:15px;
+    z-index:10;
+}
+
+.slider-controls button{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    border:none;
+    background:rgba(0,38,77,.8);
+    color:#fff;
+    font-size:1.4rem;
+    cursor:pointer;
+}
+
+/* INDICATORS */
+.slide-indicators{
+    position:absolute;
+    bottom:100px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:12px;
+}
+
+.indicator{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:rgba(255,255,255,.5);
+    cursor:pointer;
+}
+.indicator.active{background:#fff}
+
+/* CONTENT */
+.main-content{padding:80px 5%}
+.about{
+    background:rgba(255,255,255,.95);
+    padding:80px 5%;
+    border-radius:10px;
+    max-width:1000px;
+    margin:auto;
+    font-size:1.1rem;
+}
+
+/* FOOTER */
+footer{
+    background:#00264d;
+    color:#fff;
+    padding:40px 5%;
+    margin-top:60px;
+    text-align:center;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    nav ul{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="index_files/logo.png" alt="">
+        <div class="logo-text">
+            <h1>Indo <span>Global</span></h1>
+            <p>Cultural Forum</p>
+        </div>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+<br><br><br>
+<!-- ===== SLIDER ===== -->
+<div class="slider-container">
+
+    <!-- SLIDE 1 -->
+    <div class="slide active">
+        <img src="picture/WhatsApp Image 2025-12-27 at 16..jpg" loading="eager">
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+        <img src="index_files/banner4.898569db3668b794389c.jpeg" loading="lazy">
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+        <img src="about us_files/7.118daefa5f2f1ac2a980.jpg" loading="lazy">
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide">
+        <img src="about us_files/14.13bc494d045cb18849d7.jpg" loading="lazy">
+    </div>
+
+    <!-- INDICATORS -->
+    <div class="slide-indicators">
+        <div class="indicator active" data-index="0"></div>
+        <div class="indicator" data-index="1"></div>
+        <div class="indicator" data-index="2"></div>
+        <div class="indicator" data-index="3"></div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="slider-controls">
+        <button id="prev"><i class="fas fa-chevron-left"></i></button>
+        <button id="next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+</div>
+
+<!-- CONTENT -->
+<main class="main-content">
+    <section class="about">
+        Indo-Global Cultural Forum stands as a beacon of inspiration and dedication, committed to preserving and promoting global art and culture. Art unites humanity beyond borders.
+    </section>
+</main>
+
+<footer>
+    © 2025 Indo Global Cultural Forum
+</footer>
+
+<!-- ===== SLIDER + BACKGROUND SCRIPT ===== -->
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+    const slides=document.querySelectorAll(".slide");
+    const dots=document.querySelectorAll(".indicator");
+    let index=0;
+
+    function showSlide(i){
+        slides.forEach(s=>s.classList.remove("active"));
+        dots.forEach(d=>d.classList.remove("active"));
+        index=(i+slides.length)%slides.length;
+        slides[index].classList.add("active");
+        dots[index].classList.add("active");
+    }
+
+    document.getElementById("next").onclick=()=>showSlide(index+1);
+    document.getElementById("prev").onclick=()=>showSlide(index-1);
+
+    dots.forEach((d,i)=>d.onclick=()=>showSlide(i));
+
+    setInterval(()=>showSlide(index+1),5000);
+});
+
+/* BACKGROUND LAZY LOAD */
+window.addEventListener("load",()=>{
+
+    const bg1=new Image();
+    bg1.src="index_files/croud.png";
+    bg1.onload=()=>{
+        document.body.style.background=`url('index_files/croud.png') center/cover fixed`;
+    };
+
+    const bg2=new Image();
+    bg2.src="index_files/painter.png";
+    bg2.onload=()=>{
+        document.querySelector(".slider-container").style.background=
+            "url('index_files/painter.png') center/cover";
+    };
+});
+</script>
+
+</body>
+</html>

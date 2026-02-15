@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indo Global Cultural Forum</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: url(index_files/croud.png);
+        }
+
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(to right, #00264d, #004080);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            color: #FFC107;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #FFC107;
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: #FFC107;
+        }
+
+        /* Full-screen Slider */
+        .slider-container {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+            background: url(index_files/painter.png);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .slider-controls button {
+            background: rgba(0, 38, 77, 0.7);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .slider-controls button:hover {
+            background: rgba(0, 64, 128, 0.9);
+            transform: scale(1.1);
+        }
+
+        .slide-indicators {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* Main Content with Background Images */
+        .main-content {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #00264d;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            background: #FFC107;
+            bottom: 0;
+            left: 20%;
+        }
+
+        /* About Section with Background */
+        .about {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80') center/cover fixed;
+            padding: 80px 5%;
+            border-radius: 10px;
+            margin-bottom: 60px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #FFC107;
+            color: #00264d;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #ffd54f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Events Section */
+        .events {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .event-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .event-content {
+            padding: 25px;
+        }
+
+        .event-content h3 {
+            color: #00264d;
+            margin-bottom: 15px;
+        }
+
+        .event-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* News Section with Background */
+        .news {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80') center/cover fixed;
+            padding: 80px 5%;
+            border-radius: 10px;
+            margin-bottom: 60px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-content h3 {
+            color: #00264d;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: #00264d;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .read-more i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+
+        /* New Detailed About Section (used for the Profile) */
+        .detailed-about {
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), 
+                        url('https://images.unsplash.com/photo-1518998053901-5348d3961a04?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80') center/cover fixed;
+            padding: 80px 5%;
+            border-radius: 10px;
+            margin-bottom: 60px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .detailed-about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .detailed-about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        /* Support Us Section */
+        .support-us {
+            background: linear-gradient(rgba(255, 249, 196, 0.95), rgba(255, 249, 196, 0.95)), url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80') center/cover fixed;
+            padding: 80px 5%;
+            border-radius: 10px;
+            margin-bottom: 60px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .support-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .bank-info {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .bank-info h3 {
+            color: #00264d;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .bank-details {
+            margin-bottom: 15px;
+        }
+
+        .bank-details p {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .bank-details strong {
+            color: #00264d;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Logo" style="height: 50px; margin-right: 10px;">
+            <div class="logo-text">
+                <h1>Indo Global <span>Cultural Forum</span></h1>
+            </div>
+        </div>
+        <nav id="nav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#papia-ghoshal-profile">Profile</a></li> <li><a href="#news">News</a></li>
+                <li><a href="#support-us">Support Us</a></li>
+            </ul>
+        </nav>
+        <button class="mobile-menu-btn" style="display:none;"><i class="fas fa-bars"></i></button> </header>
+
+    <div class="slider-container" id="home">
+        <div class="slide active">
+            <h2 style="color: white; text-shadow: 2px 2px 5px rgba(0,0,0,0.7);">Cultural Exchange: Connecting India and the World</h2>
+        </div>
+        <div class="slider-controls">
+            <button class="prev-slide"><i class="fas fa-chevron-left"></i></button>
+            <button class="next-slide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <section id="about" class="about">
+             <div class="section-title"><h2>About Us</h2></div>
+             <div class="about-content"><p>Indo Global Cultural Forum is dedicated to fostering deep cultural connections between India, the UK, and the Czech Republic, promoting arts, philosophy, and heritage globally.</p></div>
+        </section>
+
+        <section id="events" class="events">
+            <div class="section-title"><h2>Upcoming Events</h2></div>
+            </section>
+        
+        <section id="news" class="news">
+            <div class="section-title"><h2>Latest News</h2></div>
+            </section>
+
+        <section id="detailed-about" class="detailed-about">
+            <div class="section-title"><h2>Our Vision</h2></div>
+            <div class="detailed-about-content"><p>A bridge for art, literature, and philosophy...</p></div>
+        </section>
+
+        <section id="support-us" class="support-us">
+            <div class="section-title"><h2>Support Our Mission</h2></div>
+            </section>
+        
+        <section id="papia-ghoshal-profile" class="detailed-about">
+            <div class="detailed-about-content" style="max-width: 900px;">
+                <div class="section-title">
+                    <h2 style="font-size: 2.5rem;">PAPIA GHOSHAL - ARTIST & LECTURER PROFILE</h2>
+                </div>
+
+                <div class="profile-header">
+                    <h3 style="color: #00264d; border-bottom: 2px solid #FFC107; padding-bottom: 10px; margin-top: 40px;">CONTACT & RESIDENCE</h3>
+                    <div style="margin-top: 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 15px;">
+                        <div>
+                            [cite_start]<p><strong>NATIONALITY:</strong> India [cite: 1]</p>
+                            <p><strong>COUNTRIES OF RESIDENCE:</strong> Global Talent Leadership Residency, London City, UK. [cite_start]EU Permanent Residency, Prague City, Czech Republic [cite: 1]</p>
+                            [cite_start]<p><strong>CONTACT:</strong> +44 7731960544 (UK) / +91 9830361033 (IN) [cite: 1]</p>
+                        </div>
+                        <div>
+                            <p><strong>WEBSITES:</strong>
+                                <a href="http://www.papiaghoshal.com">www.papiaghoshal.com</a>, 
+                                <a href="http://www.papiadasbaul.com">www.papiadasbaul.com</a>, 
+                                <a href="http://www.indoglobalculturalform.org">www.indoglobalculturalform.org</a>, 
+                                [cite_start]<a href="http://www.thelondonmiscellany.com">www.thelondonmiscellany.com</a> [cite: 1]
+                            </p>
+                            <p><strong>SOCIAL MEDIA:</strong> Facebook: Papia Ghoshal | [cite_start]Papia Das Baul [cite: 1, 2][cite_start], Instagram: Papiaghoshalartistandbaul[cite: 2], YouTube: Papia Ghoshal | Papia Das Baul | [cite_start]Versatile Papia [cite: 3][cite_start], Twitter: @papiaghoshal [cite: 3][cite_start], LinkedIn: Papia Ghoshal (Papia Das Baul) [cite: 3]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3 class="section-title" style="margin-bottom: 20px; border-bottom: 2px solid #FFC107; padding-bottom: 10px; margin-top: 40px;">THE JOURNEY</h3>
+                    <p>
+                        [cite_start]<strong>Papia Ghoshal</strong> is a fine artist, poet, actor, singer, and a lecturer, based in London, Prague, and Kolkata[cite: 3]. [cite_start]She is a versatile personality known for her alternate style, unique imaginative power, and unhypocritical presentation that has made an eternal impact on her followers[cite: 4].
+                    </p>
+                    <p>
+                        [cite_start]Her artistic life is deeply connected to the ancient philosophy and practices of the **Bauls of Bengal**[cite: 5]. [cite_start]She has dedicated almost thirty years of her life researching the ancient practices of **Tantra** (or dehotatta), which the bauls and fakirs of Bengal have been practicing for ages[cite: 6]. [cite_start]Her poetry and paintings often intersect, with poems related to tantra taking readers to the visual imageries of her artwork and vice-versa[cite: 7].
+                    </p>
+                    <p>
+                        [cite_start]Papia Ghoshal is the **editor-in-chief** of the two-hundred-year-old UK-based heritage magazine **The London Miscellany**, established in 1825[cite: 13]. [cite_start]Her extensive work includes several documentary films, twelve books related to 'Tantra', and thousands of paintings, sculptures, and songs[cite: 13]. [cite_start]She has received the prestigious **Global Talent Leadership Residency** by the UK Government and permanent residency in the Czech Republic, EU, for her significant contribution to arts & culture[cite: 12].
+                    </p>
+                    [cite_start]<p>Her works are guided by the slogan: <strong>"let’s go back to our ancient roots to create a modern India"</strong> and share the true essence of the real India with the world[cite: 13, 75].</p>
+                </div>
+
+                <div class="profile-section">
+                    <h3 class="section-title" style="margin-bottom: 20px; border-bottom: 2px solid #FFC107; padding-bottom: 10px; margin-top: 40px;">WORK EXPERIENCE & CURATORIAL ROLES</h3>
+                    <ul style="list-style-type: square; margin-left: 20px; padding-left: 0;">
+                        [cite_start]<li>Freelance writer, visiting lecturer (Europe & India), fine artist, and documentary filmmaker[cite: 14].</li>
+                        [cite_start]<li>Editor-in-Chief at **The London Miscellany**[cite: 15].</li>
+                        [cite_start]<li>Creative director for films, theatre & cultural projects[cite: 15].</li>
+                        [cite_start]<li>Curator & founder of **Indo-Czech Autumn Festival** (2015, Prague)[cite: 16].</li>
+                        [cite_start]<li>Curator of **Festival Kali & Diwali in London** (10 years, with Ministry of Culture)[cite: 16].</li>
+                        [cite_start]<li>Curator of **Swami Vivekananda’s sesquicentennial celebration** and **Rabindranath Tagore’s 150th festival** in London[cite: 17].</li>
+                        [cite_start]<li>Creative Director & International Vice-President, **Surnandan Bharati**[cite: 18].</li>
+                        [cite_start]<li>Jury member of **"Banality of Evil" Art Competition**, Berlin (2020)[cite: 20].</li>
+                        [cite_start]<li>Apprentice of legendary artist **Prakash Karmakar** for 15 years[cite: 19].</li>
+                    </ul>
+
+                    <h4 style="margin-top: 20px; color: #004080;">Lecturer/Workshop Leader at:</h4>
+                    <ul style="list-style-type: disc; columns: 3; margin-left: 20px; padding-left: 0;">
+                        [cite_start]<li>Anglo-American University (Prague) [cite: 21]</li>
+                        [cite_start]<li>SOAS (London) [cite: 21]</li>
+                        [cite_start]<li>National Museum (Prague) [cite: 21]</li>
+                        [cite_start]<li>Brandenburg, Germany [cite: 21]</li>
+                        [cite_start]<li>Tagore Centre (Berlin) [cite: 21]</li>
+                        [cite_start]<li>Indian Embassy (Prague) [cite: 21]</li>
+                        [cite_start]<li>Nehru Centre (London) [cite: 21]</li>
+                        [cite_start]<li>Archeological Museum, Priory Chapter House [cite: 21]</li>
+                        [cite_start]<li>Jadavpur University [cite: 21]</li>
+                    </ul>
+                </div>
+
+                <div class="profile-section">
+                    <h3 class="section-title" style="margin-bottom: 20px; border-bottom: 2px solid #FFC107; padding-bottom: 10px; margin-top: 40px;">FILMOGRAPHY & ACTING</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                        <div>
+                            <h4 style="color: #004080;">Director & Producer Credits:</h4>
+                            <ul style="list-style-type: square; margin-left: 20px; padding-left: 0;">
+                                [cite_start]<li>**Rituals and Festivals of Bengal** (Docu, 2017)[cite: 21].</li>
+                                [cite_start]<li>**Second Sight** (Special mention at Rome International Film Festival)[cite: 22].</li>
+                                [cite_start]<li>**Syria, in search of truth** (Award-winning docu film)[cite: 24].</li>
+                            </ul>
+                            <h4 style="margin-top: 15px; color: #004080;">Films Made About Her:</h4>
+                            <ul style="list-style-type: disc; margin-left: 20px; padding-left: 0;">
+                                [cite_start]<li>**Pribeh Tantry** (Czech TV Production)[cite: 28].</li>
+                                [cite_start]<li>**Babylon** (Czech Television, 2012)[cite: 28].</li>
+                                [cite_start]<li>**Papia Bengali in Prague** (Produced by FAMU)[cite: 29].</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: #004080;">Acting Roles (Protagonist/Character):</h4>
+                            <ul style="list-style-type: square; margin-left: 20px; padding-left: 0;">
+                                [cite_start]<li>Protagonist in **Transcended Nun** (UK, 2022)[cite: 33, 34].</li>
+                                [cite_start]<li>Protagonist in **Black Panther** (India, 2022)[cite: 34, 35].</li>
+                                [cite_start]<li>Protagonist in **Pribeh Tantry** (Docu-feature, Czech Republic, 2019–2020)[cite: 35, 36].</li>
+                                [cite_start]<li>Character in **Andhokarer Alo** (India, 2019)[cite: 36, 37].</li>
+                                [cite_start]<li>Character in **Cosmic Sex** (India, 2016)[cite: 39, 40].</li>
+                                [cite_start]<li>Protagonist in TV serial **AnandanagoreerKothokatha**[cite: 41].</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3 class="section-title" style="margin-bottom: 20px; border-bottom: 2px solid #FFC107; padding-bottom: 10px; margin-top: 40px;">AWARDS & HONORS</h3>
+                    <ul style="list-style-type: square; columns: 3; margin-left: 20px; padding-left: 0; font-size: 0.95rem;">
+                        [cite_start]<li>**TREBBIA INTERNATIONAL AWARD** (2022) [cite: 41]</li>
+                        [cite_start]<li>**WORLD PRIZE OF SALVADOR DALI** (2009) [cite: 43]</li>
+                        [cite_start]<li>MEDAL OF FRANZ KAFKA, PRAGUE (2008) [cite: 43]</li>
+                        [cite_start]<li>SURNANDAN LIFETIME ACHIEVEMENT AWARD (2025) [cite: 41]</li>
+                        [cite_start]<li>EUROPEAN UNION OF FINE ARTS AWARD (2007) [cite: 43]</li>
+                        <li>RABINDRANATH TAGORE’S 150 YEARS INT. [cite_start]ANNIVERSARY AWARD (2011) [cite: 43]</li>
+                        [cite_start]<li>MOTHER TERESA INTERNATIONAL AWARD (2012) [cite: 43]</li>
+                        [cite_start]<li>KOLKATA INTERNATIONAL POETRY AWARD (2024, 2019) [cite: 41]</li>
+                        [cite_start]<li>CHITRANANDAN AWARD, BIRLA ACADEMY (2013) [cite: 42]</li>
+                    </ul>
+                </div>
+
+                <div class="profile-section">
+                    <h3 class="section-title" style="margin-bottom: 20px; border-bottom: 2px solid #FFC107; padding-bottom: 10px; margin-top: 40px;">SELECTED BOOKS & QUALIFICATIONS</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                        <div>
+                            <h4 style="color: #004080;">Books (Related to Tantra & Poetry):</h4>
+                            <ul style="list-style-type: disc; margin-left: 20px; padding-left: 0; font-size: 0.95rem;">
+                                [cite_start]<li>**Baul Tantrics** (2025) [cite: 44]</li>
+                                [cite_start]<li>**Jonmo Ulongo (Naked by Birth)** (2022) [cite: 44]</li>
+                                [cite_start]<li>**The Wild Smell of Lantana** (2012) [cite: 44]</li>
+                                [cite_start]<li>**The Days of Menstruation** (2006) [cite: 44]</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: #004080;">Academic Qualifications:</h4>
+                            <ul style="list-style-type: disc; margin-left: 20px; padding-left: 0; font-size: 0.95rem;">
+                                [cite_start]<li>MA in Music[cite: 48].</li>
+                                [cite_start]<li>BA from Calcutta University (Political Science, Sociology, Indian Music)[cite: 48, 49].</li>
+                                [cite_start]<li>Filmmaking Diploma (35 mm camera Cinematography)[cite: 49].</li>
+                                [cite_start]<li>Fine Arts and Interior Designing courses[cite: 49].</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        </div> 
+    
+    <footer class="footer" style="background: #00264d; color: white; text-align: center; padding: 20px;">
+        <p>&copy; 2025 Indo Global Cultural Forum. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Slider logic from your original file:
+            const slides = document.querySelectorAll('.slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.prev-slide');
+            const nextBtn = document.querySelector('.next-slide');
+            let currentSlide = 0;
+            let slideInterval;
+            const slideDuration = 5000;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active');
+                    indicators[i].classList.remove('active');
+                });
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                currentSlide = index;
+            }
+
+            function nextSlide() {
+                const next = (currentSlide + 1) % slides.length;
+                showSlide(next);
+            }
+
+            function prevSlide() {
+                const prev = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prev);
+            }
+
+            function startSlideShow() {
+                stopSlideShow(); // Clear any existing interval
+                slideInterval = setInterval(nextSlide, slideDuration);
+            }
+
+            function stopSlideShow() {
+                clearInterval(slideInterval);
+            }
+
+            // Event listeners for controls
+            nextBtn.addEventListener('click', function() {
+                stopSlideShow();
+                nextSlide();
+                startSlideShow();
+            });
+
+            prevBtn.addEventListener('click', function() {
+                stopSlideShow();
+                prevSlide();
+                startSlideShow();
+            });
+
+            // Event listeners for indicators
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    stopSlideShow();
+                    const slideIndex = parseInt(this.getAttribute('data-index'));
+                    showSlide(slideIndex);
+                    startSlideShow();
+                });
+            });
+
+            // Pause slideshow when user hovers over slider
+            const sliderContainer = document.querySelector('.slider-container');
+            sliderContainer.addEventListener('mouseenter', stopSlideShow);
+            sliderContainer.addEventListener('mouseleave', startSlideShow);
+
+            // Start the slideshow
+            showSlide(currentSlide);
+            startSlideShow();
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.getElementById('nav');
+            
+            if (mobileMenuBtn && nav) {
+                 mobileMenuBtn.addEventListener('click', function() {
+                    nav.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
